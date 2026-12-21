@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-sap-scraper-backend"
+version = "2.0.0"
+description = "Universal SAP Documentation Scraper v2 — Backend API & Worker"
+readme = "../README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.30.0,<1.0.0",
+    "sqlalchemy>=2.0.30,<2.1.0",
+    "alembic>=1.13.2,<2.0.0",
+    "psycopg[binary]>=3.2.0,<4.0.0",
+    "pydantic>=2.8.0,<3.0.0",
+    "pydantic-settings>=2.4.0,<3.0.0",
+    "celery[redis]>=5.4.0,<6.0.0",
+    "packaging>=24.0",
+    "redis>=6.4.0,<7.0.0",
+    "boto3>=1.35.0,<2.0.0",
+    "reportlab>=4.2.0,<5.0.0",
+    "python-multipart>=0.0.9,<1.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "beautifulsoup4>=4.12.0,<5.0.0",
+    "lxml>=5.2.0,<7.0.0",
+    "pypdf>=4.2.0,<8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "ruff>=0.6.0,<1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
